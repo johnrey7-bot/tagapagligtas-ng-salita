@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Linggo 1 · Araw 1 — Ang Magkaibigang Baka</title>
+<link rel="stylesheet" href="../../../../../../css/fonts.css">
+<link rel="stylesheet" href="day1.css">
+<link rel="stylesheet" href="../../../../../../css/common.css">
+<link rel="stylesheet" href="../../../../../../css/guide-reactions.css">
+<link rel="stylesheet" href="../../../../../../css/lesson-fullscreen.css">
+<link rel="stylesheet" href="../../../../../../css/kid-ui.css">
+<link rel="stylesheet" href="../../../../../../css/class-tools.css">
+<link rel="stylesheet" href="../../../../../../css/teacher-format.css">
+<link rel="stylesheet" href="../../../../../../css/lesson-plus.css">
+<link rel="manifest" href="../../../../../../manifest.webmanifest">
+<meta name="theme-color" content="#1e3a24">
+<link rel="apple-touch-icon" href="../../../../../../Assets/icons/app/icon-192.png">
+</head>
+<body>
+
+<div class="skip-lesson-btn" id="skipLessonBtn" onclick="skipStation()">⏭ Laktawan</div>
+
+<header class="day-head">
+  <h1 class="day-title">🐄 Ang Magkaibigang Baka</h1>
+  <div class="trail" id="trail"></div>
+</header>
+
+<main class="lesson">
+  <!-- Guro Kuneho — nasa LABAS ng card -->
+  <aside class="guide-dock">
+    <div class="dock-bubble" id="dockBubble"><span class="guide-name">Guro Kuneho</span><span id="dockLine"></span></div>
+    <img class="dock-owl" id="dockOwl" src="../../../../../../Assets/expressions/rabbit-natutuwa.png" alt="Guro Kuneho"
+         onerror="this.outerHTML='<div class=&quot;dock-owl emoji&quot;>🐰</div>'">
+  </aside>
+
+  <section class="stage-card" id="stageCard">
+    <div class="stage-top">
+      <span class="stage-kicker" id="stageKicker"></span>
+      <h2 class="stage-title" id="stageTitle"></h2>
+    </div>
+    <div class="stage-body" id="stageBody"></div>
+    <div class="stage-foot">
+      <button class="btn btn-next" id="nextBtn" disabled>Susunod ▶</button>
+    </div>
+  </section>
+</main>
+
+<div id="popOverlay" class="pop-overlay" style="display:none;">
+  <div class="pop-card">
+    <div class="pop-text" id="popText"></div>
+    <button class="btn btn-go" id="popBtn">Sige ▶</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="../../../../../../js/common.js"></script>
+<script src="day1.js"></script>
+<script src="../../../../../../js/guide-reactions.js"></script>
+<script src="../../../../../../js/lesson-fullscreen.js"></script>
+<script src="../../../../../../js/kid-ui.js"></script>
+<script src="../../../../../../js/class-tools.js"></script>
+<script src="../../../../../../js/teacher-format.js"></script>
+<script src="../../../../../../js/lesson-plus.js"></script>
+<script src="../../../../../../js/pwa.js"></script>
+</body>
+</html>

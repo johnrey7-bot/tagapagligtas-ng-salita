@@ -1,0 +1,13 @@
+/* =====================================================================
+   GUIDE REACTIONS — maliit na estilo lamang:
+   pag-alog ng bubble kapag mali ang sagot, at ang mga icon ng himpilan
+   sa itaas ay maaaring i-tap para lumipat ng paksa.
+   ===================================================================== */
+.dock-bubble.oops { animation: grOops 0.4s ease; border-color: #d9534f !important; }
+@keyframes grOops { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+.trail-pip { cursor: pointer; }
+.trail-pip:hover { transform: scale(1.1); }
+.trail-pip.active:hover { transform: scale(1.22); }
+
+@media (prefers-reduced-motion: reduce) { .dock-bubble.oops { animation: none; } }

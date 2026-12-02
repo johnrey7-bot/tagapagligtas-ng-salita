@@ -1,0 +1,19 @@
+/* =====================================================================
+   PAMANTAYANG FORMAT NG GURO (teacher-format.js) — Linggo 1–8
+   • Karaniwang laki ng titik: 14 pt (tulad ng sa Word; ~18.7px sa screen)
+   • Kuwentong babasahin: 1.15 na espasyo ng linya
+   (Ang pagkakasunod-sunod ng mga pagpipilian ay nasa teacher-format.js.)
+   ===================================================================== */
+
+/* ---------- 14 pt na karaniwang teksto (hindi kasama ang mga pamagat) ---------- */
+.stage-body, .dock-bubble,
+.stage-body :is(.q-text, .sub-text, .note, .why-card, .feedback, .task-steps li,
+  .opt, .chip, .tile, .quiz-q, .vocab-sentence, .bin h4, .placed, .sort-item,
+  .flip-back, .def-card, .ev-line, .notice-line, .fb-line, .sm-sentence, .sm-chunk,
+  .sp-line, .bubble, .story p) {
+  font-size: 14pt;
+}
+
+/* ---------- 1.15 na espasyo sa kuwentong babasahin ---------- */
+.stage-body .story p,
+.stage-body .story.tapwords p { line-height: 1.15; }

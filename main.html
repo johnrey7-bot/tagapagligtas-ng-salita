@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tagapagligtas ng Salita — Simula</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e3a24">
+<link rel="apple-touch-icon" href="Assets/icons/app/icon-192.png">
+</head>
+<body>
+
+<div class="player-hud" id="playerHud" title="Settings">
+  <div class="hud-icon" id="hudIcon">🙂</div>
+  <div class="hud-info">
+    <span class="hud-name" id="hudName">Manlalaro</span>
+    <span class="hud-stars" id="hudStars">⭐ 0</span>
+  </div>
+</div>
+
+<div class="stage">
+  <h1 class="welcome-title">Maligayang Pagdating, Bayani!</h1>
+
+  <div class="character-row">
+    <div class="character char-boy" onclick="bounce(this)">
+      <div class="char-inner"><img src="Assets/expressions/rabbit-natutuwa.png" alt="Guro Kuneho"></div>
+    </div>
+    <div class="character char-owl" onclick="bounce(this)">
+      <div class="char-inner"><img src="Assets/expressions/owl-masaya.png" alt="Guro Kuwago"></div>
+    </div>
+    <div class="character char-girl" onclick="bounce(this)">
+      <div class="char-inner"><img src="Assets/expressions/fox-masaya.png" alt="Guro Zorro"></div>
+    </div>
+  </div>
+
+  <div class="levels-panel">
+    <p class="levels-heading">Ano ang gusto mong gawin?</p>
+    <div class="main-choice-row">
+      <button class="main-choice-btn" id="continueBtn" onclick="goContinue()">
+        <span class="choice-icon">▶️</span>
+        <span class="choice-label">Magpatuloy</span>
+        <span class="choice-sub">Ipagpatuloy ang kasalukuyang aralin</span>
+      </button>
+      <a class="main-choice-btn" href="sem/sem1/sem1.html">
+        <span class="choice-icon">📖</span>
+        <span class="choice-label">Pumili ng Leksyon</span>
+        <span class="choice-sub">Pumili ng linggo at araw</span>
+      </a>
+      <a class="main-choice-btn" href="progress.html">
+        <span class="choice-icon">📊</span>
+        <span class="choice-label">Pag-usad ng Klase</span>
+        <span class="choice-sub">Tingnan ang natapos at iskor</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/common.js"></script>
+<script src="js/main.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>

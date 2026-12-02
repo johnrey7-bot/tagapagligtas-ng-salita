@@ -1,0 +1,153 @@
+/* =====================================================================
+   BUONG SCREEN NG ARALIN + INTRO NG HIMPILAN (lesson-fullscreen.js)
+   ===================================================================== */
+
+/* ---- Button sa ibaba ng card ---- */
+.lfs-btn {
+  font: inherit; font-size: 15px; letter-spacing: 1px; margin-right: auto;
+  padding: 8px 14px; border-radius: 50px; cursor: pointer; white-space: nowrap;
+  border: 3px solid var(--gold-deep, #5c430f); background: #fff; color: var(--gold-deep, #5c430f);
+  transition: background 0.2s, transform 0.2s;
+}
+.lfs-btn:hover { background: var(--gold-light, #f7e08a); transform: translateY(-1px); }
+.lfs-btn.is-on { background: var(--gold-light, #f7e08a); }
+
+/* ---- Bar sa itaas-gitna (makikita lang kapag buong screen) ---- */
+.lfs-bar { display: none; }
+body.lfs-on .lfs-bar {
+  display: flex; align-items: center; justify-content: center;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 66px;
+  padding: env(safe-area-inset-top, 0px) 150px 0;
+  background: linear-gradient(180deg, rgba(20, 12, 0, 0.72), rgba(20, 12, 0, 0.35));
+  border-bottom: 2px solid rgba(247, 224, 138, 0.45);
+  transition: opacity 0.35s ease;
+}
+body.lfs-on.lfs-intro-on .lfs-bar { opacity: 0; }
+.lfs-bar-text { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+.lfs-bar-kicker { font-size: 13px; letter-spacing: 2px; color: var(--gold-light, #f7e08a); }
+.lfs-bar-title {
+  font-size: 23px; letter-spacing: 1.5px; color: #fff; line-height: 1.15;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
+.lfs-bar-exit {
+  position: absolute; right: 16px; top: calc(env(safe-area-inset-top, 0px) + 13px);
+  font: inherit; font-size: 15px; letter-spacing: 1px; padding: 8px 14px; border-radius: 50px; cursor: pointer;
+  border: 3px solid var(--gold-dark, #8b6a2b); background: var(--parchment, #fdf6e3); color: var(--gold-deep, #5c430f);
+}
+.lfs-bar-exit:hover { background: var(--gold-light, #f7e08a); }
+
+/* ---- Anyo kapag buong screen: aralin + guro lang ang nasa screen ---- */
+body.lfs-on .day-head,
+body.lfs-on .skip-lesson-btn,
+body.lfs-on .back-btn,
+body.lfs-on .wg-btn-stack,
+body.lfs-on .lfs-btn { display: none !important; }
+
+body.lfs-on .lesson {
+  max-width: 1500px; gap: 24px;
+  padding: calc(env(safe-area-inset-top, 0px) + 80px) 24px calc(env(safe-area-inset-bottom, 0px) + 18px);
+}
+body.lfs-on .guide-dock { flex-basis: 330px; }
+body.lfs-on .dock-owl { width: 240px; }
+body.lfs-on .dock-bubble { font-size: 18px; }
+body.lfs-on .stage-card { max-width: 1120px; }
+
+/* =====================================================================
+   INTRO NG HIMPILAN — sa gitna, saka aakyat sa itaas-gitna
+   ===================================================================== */
+.lfs-intro { position: fixed; inset: 0; z-index: 280; cursor: pointer; overflow: hidden; }
+.lfs-intro.done { opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
+.lfs-intro-shade {
+  position: absolute; inset: 0;
+  /* Mahinang lilim lang para mabasa ang pamagat — kita pa rin ang background */
+  background: radial-gradient(ellipse at center, rgba(20, 12, 0, 0.35), rgba(0, 0, 0, 0.5));
+  animation: lfsShade 2.5s ease forwards;
+}
+.lfs-intro-card {
+  position: absolute; left: 50%; top: 50%; width: min(92vw, 900px);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  transform-origin: 50% 0;
+  animation: lfsRise 2.5s cubic-bezier(0.55, 0, 0.3, 1) forwards;
+}
+.lfs-intro-icon {
+  --lfs-mh: 110px; --lfs-mt: 0px;
+  font-size: 84px; line-height: 1.1; max-height: var(--lfs-mh); overflow: hidden;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+  animation: lfsCollapse 2.5s ease forwards;
+}
+.lfs-intro-kicker {
+  font-size: 28px; letter-spacing: 4px; color: var(--gold-light, #f7e08a);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+.lfs-intro-title {
+  font-size: 50px; letter-spacing: 2px; line-height: 1.12; color: #fff;
+  text-shadow: 0 3px 0 var(--gold-dark, #8b6a2b), 0 6px 18px rgba(0, 0, 0, 0.7);
+}
+.lfs-intro-dots {
+  --lfs-mh: 30px; --lfs-mt: 18px;
+  display: flex; gap: 10px; margin-top: var(--lfs-mt); max-height: var(--lfs-mh); overflow: hidden; padding: 4px;
+  animation: lfsCollapse 2.5s ease forwards;
+}
+.lfs-intro-dots i {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--gold-light, #f7e08a); background: transparent;
+}
+.lfs-intro-dots i.past { background: var(--gold-mid, #d4a72c); }
+.lfs-intro-dots i.now { background: #fff; box-shadow: 0 0 12px #fff; transform: scale(1.25); }
+
+@keyframes lfsShade {
+  0%   { opacity: 0; }
+  10%  { opacity: 1; }
+  60%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+/* Lilitaw sa gitna → hihinto → aakyat sa itaas-gitna at liliit */
+@keyframes lfsRise {
+  0%   { top: 50%; transform: translate(-50%, -50%) scale(0.4);  opacity: 0; }
+  14%  { top: 50%; transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+  22%  { top: 50%; transform: translate(-50%, -50%) scale(1); }
+  58%  { top: 50%; transform: translate(-50%, -50%) scale(1); }
+  88%  { top: calc(env(safe-area-inset-top, 0px) + 8px); transform: translate(-50%, 0) scale(0.46); }
+  100% { top: calc(env(safe-area-inset-top, 0px) + 8px); transform: translate(-50%, 0) scale(0.46); opacity: 1; }
+}
+/* Ang icon at mga tuldok ay nawawala habang umaakyat ang pamagat */
+@keyframes lfsCollapse {
+  0%, 58% { opacity: 1; max-height: var(--lfs-mh); margin-top: var(--lfs-mt); }
+  78%, 100% { opacity: 0; max-height: 0; margin-top: 0; }
+}
+/* Habang may intro: pamagat + background image lang ang makikita
+   (nakatago ang guro, aralin, header, at mga button sa itaas) */
+.day-head, .lesson, .skip-lesson-btn, .wg-btn-stack { transition: opacity 0.35s ease; }
+body.lfs-intro-on .day-head,
+body.lfs-intro-on .lesson,
+body.lfs-intro-on .skip-lesson-btn,
+body.lfs-intro-on .wg-btn-stack { opacity: 0; pointer-events: none; }
+
+/* Mas payak kapag "bawasan ang galaw" */
+.lfs-intro.quick .lfs-intro-shade,
+.lfs-intro.quick .lfs-intro-card,
+.lfs-intro.quick .lfs-intro-icon,
+.lfs-intro.quick .lfs-intro-dots { animation: none; }
+.lfs-intro.quick .lfs-intro-card { transform: translate(-50%, -50%); }
+
+@media (max-width: 720px) {
+  .lfs-btn { font-size: 13px; padding: 6px 10px; }
+  body.lfs-on .lfs-bar { height: 54px; padding: env(safe-area-inset-top, 0px) 118px 0; }
+  .lfs-bar-kicker { font-size: 11px; }
+  .lfs-bar-title { font-size: 16px; }
+  .lfs-bar-exit { font-size: 13px; padding: 6px 10px; right: 10px; top: calc(env(safe-area-inset-top, 0px) + 10px); }
+  body.lfs-on .lesson { padding: calc(env(safe-area-inset-top, 0px) + 62px) 8px calc(env(safe-area-inset-bottom, 0px) + 10px); gap: 6px; }
+  body.lfs-on .guide-dock { flex-basis: auto; }
+  body.lfs-on .dock-owl { width: 80px; }
+  body.lfs-on .dock-bubble { font-size: 14.5px; }
+  .lfs-intro-icon { font-size: 60px; --lfs-mh: 80px; }
+  .lfs-intro-kicker { font-size: 18px; letter-spacing: 3px; }
+  .lfs-intro-title { font-size: 32px; }
+  .lfs-intro-dots i { width: 11px; height: 11px; }
+}
+@media (min-width: 721px) and (max-width: 1100px) {
+  body.lfs-on .guide-dock { flex-basis: 250px; }
+  body.lfs-on .dock-owl { width: 170px; }
+  body.lfs-on .dock-bubble { font-size: 16px; }
+}

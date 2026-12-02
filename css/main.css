@@ -1,0 +1,447 @@
+
+:root {
+  --gold-light:   #f7e08a;
+  --gold-mid:     #d4a72c;
+  --gold-dark:    #8b6a2b;
+  --gold-deep:    #5c430f;
+  --parchment:    #fdf6e3;
+  --parchment-2:  #f0e6c8;
+  --ink:          #2d1f05;
+  --ink-light:    #5a4020;
+  --glow-gold:    rgba(212, 167, 44, 0.5);
+  --card-bg:      rgba(253, 246, 227, 0.97);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: 'Luckiest Guy', cursive; letter-spacing: 1px;
+  background-image: url("../Assets/level-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow-x: hidden;
+  position: relative;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+body.ready { opacity: 1; }
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(8,4,0,0.55) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ================= TOP HUD ================= */
+.player-hud {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card-bg);
+  border: 2px solid var(--gold-mid);
+  border-radius: 50px;
+  padding: 8px 16px 8px 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.player-hud:hover { transform: translateY(-2px); }
+
+.hud-icon {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--parchment-2);
+  border: 2px solid var(--gold-dark);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; overflow: hidden;
+}
+.hud-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+.hud-info { display: flex; flex-direction: column; line-height: 1.2; }
+.hud-name  { font-size: 13px; font-weight: 700; color: var(--ink); }
+.hud-stars { font-size: 11px; color: var(--ink-light); }
+
+.back-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 30;
+  padding: 10px 18px;
+  border-radius: 50px;
+  border: 2px solid var(--gold-dark);
+  background: var(--card-bg);
+  color: var(--ink);
+  font-family: 'Luckiest Guy', cursive; letter-spacing: 1px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  transition: all 0.2s;
+}
+.back-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+/* ================= MAIN STAGE ================= */
+.stage {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 90px 20px clamp(170px, 34vw, 250px); /* bottom padding reserves room for the fixed characters */
+  gap: 24px;
+}
+
+.welcome-title {
+  font-family: 'Luckiest Guy', cursive; letter-spacing: 1px;
+  font-size: clamp(22px, 4.2vw, 34px);
+  font-weight: 900;
+  color: var(--gold-light);
+  text-align: center;
+  text-shadow: 0 0 20px rgba(212,167,44,0.6), 2px 3px 4px rgba(0,0,0,0.7);
+  opacity: 0;
+  animation: titleFade 0.8s ease 0.2s forwards;
+}
+
+@keyframes titleFade {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= CHARACTER SHOWCASE ================= */
+.character-row {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  width: 100%;
+  height: clamp(140px, 30vw, 220px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none; /* only the characters themselves are clickable */
+}
+
+.character {
+  position: absolute;
+  bottom: 0;
+  opacity: 0;
+  pointer-events: auto;
+}
+
+/* Outer wrapper: handles the "pop in from side/center" entrance only */
+.char-boy {
+  left: clamp(4%, 8vw, 12%);
+  animation: popLeft 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s forwards;
+}
+.char-owl {
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  z-index: 3;
+  animation: popCenter 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s forwards;
+}
+.char-girl {
+  right: clamp(4%, 8vw, 12%);
+  left: auto;
+  animation: popRight 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
+}
+
+@keyframes popLeft {
+  0%   { opacity: 0; transform: translateX(-220px) scale(0.4) rotate(-8deg); }
+  55%  { opacity: 1; transform: translateX(14px) scale(1.12) rotate(4deg); }
+  75%  { transform: translateX(-6px) scale(0.97) rotate(-2deg); }
+  100% { opacity: 1; transform: translateX(0) scale(1) rotate(0deg); }
+}
+
+@keyframes popRight {
+  0%   { opacity: 0; transform: translateX(220px) scale(0.4) rotate(8deg); }
+  55%  { opacity: 1; transform: translateX(-14px) scale(1.12) rotate(-4deg); }
+  75%  { transform: translateX(6px) scale(0.97) rotate(2deg); }
+  100% { opacity: 1; transform: translateX(0) scale(1) rotate(0deg); }
+}
+
+@keyframes popCenter {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(40px) scale(0.2); }
+  55%  { opacity: 1; transform: translateX(-50%) translateY(-14px) scale(1.15); }
+  75%  { transform: translateX(-50%) translateY(6px) scale(0.95); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+/* Inner element: continuous idle sway, independent of the entrance transform */
+.char-inner {
+  display: block;
+  animation: sway 3.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+.char-boy  .char-inner { animation-delay: 1.05s; animation-duration: 3.4s; }
+.char-girl .char-inner { animation-delay: 1.2s;  animation-duration: 3.6s; }
+.char-owl  .char-inner { animation-delay: 1.35s; animation-duration: 3s; }
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50%      { transform: rotate(4deg) translateY(-4px); }
+}
+
+.char-boy img, .char-girl img {
+  height: clamp(110px, 22vw, 170px);
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,0.5));
+}
+
+.char-owl img {
+  height: clamp(130px, 26vw, 200px);
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 12px 18px rgba(0,0,0,0.55));
+}
+
+/* click bounce feedback */
+.character { cursor: pointer; }
+.character:active .char-inner { animation: none; transform: scale(0.92); }
+
+/* ================= LEVEL SELECT BAR ================= */
+.levels-panel {
+  width: 100%;
+  max-width: 820px;   /* kasya ang tatlong pagpipilian sa iisang hanay */
+  background: var(--card-bg);
+  border: 3px solid var(--gold-mid);
+  outline: 1px solid rgba(212,167,44,0.25);
+  outline-offset: 5px;
+  border-radius: 22px;
+  padding: 22px 24px 26px;
+  box-shadow:
+    0 24px 60px rgba(0,0,0,0.55),
+    0 0 40px rgba(212,167,44,0.15),
+    inset 0 1px 0 rgba(255,255,255,0.7);
+  opacity: 0;
+  animation: panelIn 0.7s ease 1.5s forwards;
+}
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.levels-heading {
+  font-family: 'Luckiest Guy', cursive; letter-spacing: 1px;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-light);
+  text-align: center;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+/* ================= Magpatuloy / Pumili ng Leksyon ================= */
+.main-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 18px;
+}
+.main-choice-btn {
+  flex: 1 1 0;
+  min-width: 190px;
+  max-width: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 26px 18px;
+  border-radius: 20px;
+  border: 3px solid var(--gold-mid);
+  background: linear-gradient(160deg, #fffaf0, #f0e2bc 75%);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.3);
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.main-choice-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(0,0,0,0.35);
+}
+.main-choice-btn .choice-icon { font-size: 34px; }
+.main-choice-btn .choice-label {
+  font-family: 'Luckiest Guy', cursive; letter-spacing: 1px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.main-choice-btn .choice-sub {
+  font-family: 'Luckiest Guy', cursive; letter-spacing: 1px;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-light);
+  text-align: center;
+}
+/* Makitid na screen: nakasalansan pero siksik (icon sa kaliwa) para hindi
+   matakpan ng mga tauhan sa ibaba */
+@media (max-width: 720px) {
+  .main-choice-row { gap: 10px; }
+  .main-choice-btn {
+    flex: 1 1 100%; min-width: 0; max-width: 420px;
+    display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; row-gap: 2px;
+    align-items: center; padding: 12px 16px; text-align: left;
+  }
+  .main-choice-btn .choice-icon { grid-row: span 2; font-size: 32px; text-align: center; }
+  .main-choice-btn .choice-label { font-size: 17px; }
+  .main-choice-btn .choice-sub { text-align: left; font-size: 12.5px; }
+}
+
+/* Row that holds the three levels — wraps/stacks as the window shrinks */
+.levels-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.level-node {
+  flex: 1 1 150px;
+  max-width: 180px;
+  min-width: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px;
+  border-radius: 18px;
+  border: 2px solid var(--gold-dark);
+  background: linear-gradient(160deg, #fdf9ee, #f0e6c8);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.22s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.level-node:hover:not(.locked) {
+  transform: translateY(-4px);
+  border-color: var(--gold-mid);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.25), 0 0 16px rgba(212,167,44,0.3);
+}
+
+.level-badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Luckiest Guy', cursive; letter-spacing: 1px;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--ink);
+  background: linear-gradient(160deg, #f9e68a, #d4a72c 55%, #a07820);
+  border: 2px solid var(--gold-deep);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.level-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.level-stars {
+  font-size: 12px;
+  color: var(--ink-light);
+}
+
+.level-node.locked {
+  cursor: not-allowed;
+  opacity: 0.6;
+  filter: grayscale(0.4);
+}
+.level-node.locked .level-badge {
+  background: linear-gradient(160deg, #d8cdb0, #a99a72 55%, #7a6c48);
+}
+.level-node.locked .level-badge::after {
+  content: '🔒';
+  font-size: 16px;
+}
+.level-node.locked .level-badge span { display: none; }
+
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(45, 31, 5, 0.92);
+  color: var(--gold-light);
+  font-family: 'Luckiest Guy', cursive; letter-spacing: 1px;
+  font-size: 13px;
+  padding: 12px 24px;
+  border-radius: 50px;
+  border: 1px solid var(--gold-dark);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Extra-narrow phones: give the stacked cards full width for a cleaner column */
+@media (max-width: 420px) {
+  .level-node { flex: 1 1 100%; max-width: 260px; }
+}
+
+
+/* ================= AMBIENT: glowing pixie-dust orbs ================= */
+.ambient-orb {
+  position: fixed; pointer-events: none; z-index: 0; width: 20px; height: 20px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,1), rgba(255,225,150,0.95) 40%, rgba(255,190,60,0.5) 70%, transparent 100%);
+  box-shadow: 0 0 18px 7px rgba(255,215,120,0.75), 0 0 36px 16px rgba(255,200,100,0.35);
+  animation-name: orbFloat; animation-timing-function: ease-in-out; animation-iteration-count: infinite;
+}
+.ambient-orb::before {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; border-radius: 50%;
+  transform: translate(-50%, -50%); filter: blur(7px);
+  background: radial-gradient(circle, rgba(255,223,140,0.45), transparent 70%);
+  animation: orbDustPulse 2.6s ease-in-out infinite;
+}
+.ambient-orb::after {
+  content: ""; position: absolute; top: 60%; left: 50%; width: 7px; height: 7px; border-radius: 50%;
+  transform: translate(-50%, 0); filter: blur(1px);
+  background: rgba(255, 240, 200, 0.85);
+  animation: orbDustTrail 2.2s ease-in-out infinite;
+}
+@keyframes orbFloat {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.75); }
+  30%  { opacity: 0.95; transform: translate(10px, -14px) scale(1.1); }
+  50%  { opacity: 1; transform: translate(-10px, -26px) scale(1.05); }
+  70%  { opacity: 0.7; transform: translate(10px, -16px) scale(0.95); }
+  100% { opacity: 0; transform: translate(0, -4px) scale(0.75); }
+}
+@keyframes orbDustPulse {
+  0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.9); }
+  50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.25); }
+}
+@keyframes orbDustTrail {
+  0% { opacity: 0; transform: translate(-50%, -4px) scale(0.6); }
+  40% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate(-50%, 14px) scale(0.2); }
+}

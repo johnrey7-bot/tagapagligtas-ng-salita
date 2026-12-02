@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Linggo 1 — Kagubatan ng Salita</title>
+<link rel="stylesheet" href="../../../../css/fonts.css">
+<link rel="stylesheet" href="week1.css">
+<link rel="stylesheet" href="../../../../css/common.css">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<meta name="theme-color" content="#1e3a24">
+<link rel="apple-touch-icon" href="../../../../Assets/icons/app/icon-192.png">
+</head>
+<body>
+
+<div class="player-hud" id="playerHud" title="Manlalaro">
+  <div class="hud-icon" id="hudIcon">🙂</div>
+  <div class="hud-info">
+    <span class="hud-name" id="hudName">Manlalaro</span>
+    <span class="hud-stars" id="hudStars">⭐ 0</span>
+  </div>
+</div>
+
+<h1 class="zone-title">🍃 Linggo 1</h1>
+
+
+<button class="scroll-arrow left" id="arrowLeft" aria-label="Palipat sa kaliwa">‹</button>
+<button class="scroll-arrow right" id="arrowRight" aria-label="Palipat sa kanan">›</button>
+
+<div class="path-wrap" id="pathWrap">
+  <div class="path-track" id="pathTrack">
+    <svg class="path-svg" id="pathSvg"></svg>
+    <!-- 4 day-stop nodes (Araw 1-4) injected here by week1.js -->
+  </div>
+</div>
+
+<p class="scroll-hint">⟷ I-SWIPE PARA SUMULONG</p>
+<div id="toast" class="toast"></div>
+
+<script src="../../../../js/common.js"></script>
+<script src="week1.js"></script>
+<script src="../../../../js/pwa.js"></script>
+</body>
+</html>

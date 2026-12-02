@@ -1,0 +1,352 @@
+
+/* ================= CSS VARIABLES ================= */
+:root {
+  --gold-light:   #f7e08a;
+  --gold-mid:     #d4a72c;
+  --gold-dark:    #8b6a2b;
+  --gold-deep:    #5c430f;
+  --parchment:    #fdf6e3;
+  --parchment-2:  #f0e6c8;
+  --ink:          #2d1f05;
+  --ink-light:    #5a4020;
+  --shadow-warm:  rgba(90, 50, 10, 0.6);
+  --glow-gold:    rgba(212, 167, 44, 0.5);
+  --card-bg:      rgba(253, 246, 227, 0.97);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  opacity: 0;
+  transition: opacity 0.9s ease-in-out;
+}
+body.fade-in  { opacity: 1; }
+body.fade-out { opacity: 0; }
+
+body.landing {
+  min-height: 100vh;
+  min-height: 100dvh; /* accounts for mobile browser UI so bg never gaps at the bottom */
+  background-image: url("../Assets/landing-bg.png");
+  background-size: cover;       /* fills the viewport, crops instead of stretching → never distorted */
+  background-position: center;  /* keeps the book/focal point centered as the crop changes */
+  background-repeat: no-repeat;
+  background-attachment: scroll; /* "fixed" is glitchy on mobile Safari/Chrome, so we avoid it */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Luckiest Guy', cursive; letter-spacing: 1px;
+}
+
+@media (min-width: 900px) {
+  body.landing {
+    background-attachment: fixed; /* nice parallax feel on desktop, where it's well supported */
+  }
+}
+
+body.landing::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 30%, rgba(10, 5, 0, 0.55) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particles { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.particle {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,1), rgba(255,225,150,0.95) 40%, rgba(255,190,60,0.5) 70%, transparent 100%);
+  box-shadow: 0 0 14px 5px rgba(255,215,120,0.65), 0 0 28px 12px rgba(255,200,100,0.3);
+  opacity: 0; animation: floatParticle linear infinite;
+}
+.particle::before {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 240%; height: 240%; border-radius: 50%;
+  transform: translate(-50%, -50%); filter: blur(4px);
+  background: radial-gradient(circle, rgba(255,223,140,0.4), transparent 70%);
+}
+@keyframes floatParticle {
+  0%   { opacity: 0; transform: translateY(0) scale(1); }
+  10%  { opacity: 0.9; }
+  90%  { opacity: 0.45; }
+  100% { opacity: 0; transform: translateY(-100vh) scale(0.3); }
+}
+
+.landing-card {
+  position: relative;
+  z-index: 2;
+  background: var(--card-bg);
+  width: 100%;
+  max-width: 480px;
+  border-radius: 20px;
+  padding: 36px 32px 28px;
+  text-align: center;
+  border: 3px solid var(--gold-mid);
+  outline: 1px solid rgba(212,167,44,0.25);
+  outline-offset: 6px;
+  box-shadow:
+    0 30px 70px rgba(0,0,0,0.6),
+    0 0 0 6px rgba(0,0,0,0.15),
+    0 0 50px rgba(212,167,44,0.2),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, #fdf9ee 0%, #f5e9c8 100%);
+  animation: cardEntry 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0.2s;
+}
+@keyframes cardEntry {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.landing-card::before, .landing-card::after {
+  content: '✦'; position: absolute; color: var(--gold-mid); font-size: 18px; opacity: 0.6;
+}
+.landing-card::before { top: 14px; left: 18px; }
+.landing-card::after  { bottom: 14px; right: 18px; }
+
+.crest { position: relative; width: 72px; height: 72px; margin: 0 auto 16px; }
+.crest-ring {
+  position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--gold-mid);
+  box-shadow: 0 0 12px var(--glow-gold), inset 0 0 8px rgba(212,167,44,0.2);
+  animation: rotateSlow 12s linear infinite;
+}
+.crest-ring::before, .crest-ring::after {
+  content: '◆'; position: absolute; color: var(--gold-mid); font-size: 10px; top: 50%; transform: translateY(-50%);
+}
+.crest-ring::before { left: -7px; }
+.crest-ring::after  { right: -7px; }
+@keyframes rotateSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.crest-inner {
+  position: absolute; inset: 8px; border-radius: 50%;
+  background: linear-gradient(135deg, #f7e08a, #caa43a);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; box-shadow: 0 4px 12px var(--shadow-warm);
+}
+
+.landing-card h1 {
+  font-family: 'Luckiest Guy', cursive; letter-spacing: 1px;
+  font-size: 28px; font-weight: 900; line-height: 1.25; color: var(--ink); margin-bottom: 6px;
+  text-shadow: 0 0 20px rgba(212,167,44,0.4), 1px 2px 3px rgba(0,0,0,0.3);
+}
+
+.subtitle {
+  font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-style: italic; font-size: 16px;
+  color: var(--ink-light); margin-bottom: 18px; letter-spacing: 0.5px;
+}
+
+.step-dots { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: 22px; }
+.dot {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--parchment-2);
+  border: 2px solid var(--gold-dark); transition: all 0.3s ease;
+}
+.dot.active { background: var(--gold-mid); box-shadow: 0 0 8px var(--glow-gold); transform: scale(1.2); }
+.dot-line {
+  width: 40px; height: 2px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-mid), var(--gold-dark));
+  opacity: 0.4; margin: 0 4px;
+}
+
+.step-panel { animation: stepIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes stepIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
+
+.input-label {
+  display: block; font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-style: italic;
+  font-size: 13px; color: var(--ink-light); margin-bottom: 10px; text-align: center;
+}
+
+.input-wrapper { position: relative; margin-bottom: 18px; }
+
+.landing-card input {
+  width: 100%; padding: 13px 18px; border-radius: 50px; border: 2px solid var(--gold-dark);
+  text-align: center; font-size: 15px; font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-weight: 600;
+  color: var(--ink); background: #fffef8; outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.landing-card input::placeholder {
+  color: #b8a07a; font-weight: 400; font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-style: italic;
+}
+.landing-card input:focus {
+  border-color: var(--gold-mid);
+  box-shadow: 0 0 0 3px rgba(212,167,44,0.2), 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.btn-primary {
+  width: 100%; padding: 14px 20px; border-radius: 50px; border: 2px solid var(--gold-deep);
+  cursor: pointer; font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-size: 16px; font-weight: 700;
+  letter-spacing: 2px; color: var(--ink); position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: linear-gradient(160deg, #f9e68a 0%, #d4a72c 45%, #a07820 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.7),
+    inset 0 -2px 0 rgba(0,0,0,0.3),
+    0 6px 20px rgba(0,0,0,0.4),
+    0 0 0 1px rgba(255,255,255,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.btn-primary::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: skewX(-20deg); transition: left 0.5s ease;
+}
+.btn-primary:hover::before { left: 160%; }
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.7),
+    inset 0 -2px 0 rgba(0,0,0,0.3),
+    0 10px 28px rgba(0,0,0,0.45),
+    0 0 20px rgba(212,167,44,0.3);
+  background: linear-gradient(160deg, #fceea0 0%, #e0b535 45%, #b08825 100%);
+}
+.btn-primary:active { transform: translateY(1px); box-shadow: inset 0 3px 8px rgba(0,0,0,0.4), 0 2px 6px rgba(0,0,0,0.3); }
+.btn-primary:disabled { opacity: 0.7; cursor: not-allowed; }
+.btn-arrow { font-size: 18px; transition: transform 0.2s; }
+.btn-primary:hover .btn-arrow { transform: translateX(3px); }
+
+.btn-row { display: flex; gap: 10px; align-items: center; }
+.btn-back {
+  flex: 0 0 auto; padding: 14px 18px; border-radius: 50px; border: 2px solid var(--gold-dark);
+  background: transparent; color: var(--ink-light); font-family: 'Luckiest Guy', cursive; letter-spacing: 1px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1px; cursor: pointer; transition: all 0.2s ease;
+}
+.btn-back:hover { background: rgba(180,130,50,0.12); color: var(--ink); }
+.btn-row .btn-primary { flex: 1; }
+
+.btn-ghost {
+  width: 100%; padding: 10px; border: none; background: transparent; color: var(--ink-light);
+  font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-style: italic; font-size: 13px; cursor: pointer;
+  margin-top: 8px; transition: color 0.2s; text-decoration: underline;
+  text-underline-offset: 3px; text-decoration-color: transparent;
+}
+.btn-ghost:hover { color: var(--gold-deep); text-decoration-color: var(--gold-deep); }
+
+.avatar-select { display: flex; justify-content: center; gap: 18px; margin: 12px 0 20px; }
+.avatar-card {
+  position: relative; width: 110px; padding: 16px 10px 12px; border-radius: 16px;
+  border: 2px solid var(--gold-dark); background: linear-gradient(160deg, #fffef5, #f5e9c8);
+  cursor: pointer; transition: all 0.25s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.avatar-card:hover {
+  transform: translateY(-4px); border-color: var(--gold-mid);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25), 0 0 16px rgba(212,167,44,0.25);
+}
+.avatar-card.selected {
+  border-color: var(--gold-mid); background: linear-gradient(160deg, #fef9e0, #ead99a);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2), 0 0 20px rgba(212,167,44,0.35);
+  transform: translateY(-4px) scale(1.04);
+}
+.avatar-card .avatar {
+  width: 70px; height: 70px; display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 8px; font-size: 40px;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+  transition: transform 0.2s;
+}
+.avatar-card:hover .avatar, .avatar-card.selected .avatar { transform: scale(1.05); }
+.avatar-label {
+  display: block; font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-size: 11px; font-weight: 700;
+  letter-spacing: 2px; color: var(--ink-light); text-transform: uppercase;
+}
+.avatar-checkmark {
+  position: absolute; top: -10px; right: -10px; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--gold-mid); border: 2px solid var(--parchment); display: flex;
+  align-items: center; justify-content: center; font-size: 12px; color: var(--ink); font-weight: bold;
+  opacity: 0; transform: scale(0.5); transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.avatar-card.selected .avatar-checkmark { opacity: 1; transform: scale(1); }
+
+.toast {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: rgba(45, 31, 5, 0.92); color: var(--gold-light); font-family: 'Luckiest Guy', cursive; letter-spacing: 1px;
+  font-size: 13px; padding: 12px 24px; border-radius: 50px; border: 1px solid var(--gold-dark);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5); opacity: 0; pointer-events: none; z-index: 100;
+  transition: opacity 0.3s ease, transform 0.3s ease; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.no-players {
+  font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-style: italic; font-size: 14px;
+  color: var(--ink-light); text-align: center; padding: 12px 0 8px; line-height: 1.6;
+}
+
+.player-slots {
+  max-height: 158px; overflow-y: auto; overflow-x: hidden;
+  display: flex; flex-direction: column; gap: 10px; margin-bottom: 0; padding-right: 4px;
+}
+.player-slots::-webkit-scrollbar { width: 4px; }
+.player-slots::-webkit-scrollbar-track { background: transparent; }
+.player-slots::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
+
+.player-slot {
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px;
+  border: 2px solid var(--gold-dark); background: linear-gradient(160deg, #fdf9ee, #f0e6c8);
+  cursor: pointer; transition: all 0.22s ease; position: relative; text-align: left;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.player-slot:hover {
+  transform: translateY(-2px); border-color: var(--gold-mid);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18), 0 0 12px rgba(212,167,44,0.2);
+}
+.slot-avatar-wrap { flex-shrink: 0; }
+.slot-avatar {
+  width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--gold-mid);
+  background: var(--parchment-2); display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+}
+.slot-info { flex: 1; min-width: 0; }
+.slot-name {
+  display: block; font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-size: 14px; font-weight: 700;
+  color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 5px;
+}
+.slot-progress-bar { height: 6px; background: rgba(139,106,43,0.2); border-radius: 10px; overflow: hidden; margin-bottom: 4px; }
+.slot-progress-fill {
+  height: 100%; background: linear-gradient(90deg, #d4a72c, #f7e08a); border-radius: 10px;
+  transition: width 0.5s ease; min-width: 4px;
+}
+.slot-stars { font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-size: 11px; color: var(--ink-light); }
+.slot-delete {
+  flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid rgba(139,106,43,0.4); background: rgba(180,50,30,0.08); color: #8b3020;
+  font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; line-height: 1; padding: 0;
+}
+.slot-delete:hover { background: rgba(180,50,30,0.18); border-color: #8b3020; transform: scale(1.1); }
+
+.btn-new-slot {
+  width: 100%; padding: 13px 20px; border-radius: 50px; border: 2px dashed var(--gold-dark);
+  background: transparent; color: var(--ink-light); font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-size: 13px;
+  font-weight: 700; letter-spacing: 1px; cursor: pointer; display: flex; align-items: center;
+  justify-content: center; gap: 10px; transition: all 0.22s ease;
+}
+.btn-new-slot:hover { border-color: var(--gold-mid); color: var(--ink); background: rgba(212,167,44,0.07); transform: translateY(-1px); }
+.slot-plus { font-size: 20px; line-height: 1; color: var(--gold-mid); }
+
+.slot-list-footer { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(139,106,43,0.2); }
+
+.delete-overlay {
+  position: fixed; inset: 0; background: rgba(10,5,0,0.7); z-index: 200; display: flex;
+  align-items: center; justify-content: center; backdrop-filter: blur(3px);
+}
+.delete-box {
+  background: linear-gradient(160deg, #fdf9ee, #f0e6c8); border: 2px solid var(--gold-dark);
+  border-radius: 18px; padding: 28px 32px; text-align: center; max-width: 300px; width: 90%;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.delete-title { font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.delete-sub { font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-style: italic; font-size: 15px; color: var(--gold-deep); margin-bottom: 4px; font-weight: 700; }
+.btn-danger {
+  flex: 1; padding: 12px 16px; border-radius: 50px; border: 2px solid #8b2010;
+  background: linear-gradient(160deg, #c0392b, #8b2010); color: #fff8f0; font-family: 'Luckiest Guy', cursive; letter-spacing: 1px;
+  font-size: 13px; font-weight: 700; letter-spacing: 1px; cursor: pointer; transition: all 0.2s;
+}
+.btn-danger:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(180,40,20,0.4); }
+
+@media (max-width: 480px) {
+  .landing-card { padding: 28px 20px 24px; }
+  .avatar-card { width: 96px; }
+}

@@ -1,0 +1,190 @@
+/* =====================================================================
+   LESSON PLUS — lesson-plus.js (Linggo 1–5)
+   Maliit na guro sa loob ng card, lumalaki-lumiliit sa halip na
+   yumuyugyog, mas malalaking titik, Talakayan at Balik-Aral.
+   ===================================================================== */
+
+/* ---------- Wala na ang malaking guro sa gilid ---------- */
+body.lp-on .guide-dock { display: none !important; }
+body.lp-on .stage-card { max-width: 1060px; }
+body.lp-on .kid-hand { display: none !important; }
+body.lp-on .kid-wiggle { animation: none !important; }
+
+/* ---------- Maliit na guro sa itaas ng gawain (nakadikit habang nag-i-scroll) ---------- */
+.lp-guro {
+  position: sticky; top: -18px; z-index: 6;
+  display: flex; align-items: center; gap: 10px;
+  margin: -18px 0 12px; padding: 16px max(0px, calc((100% - 900px) / 2)) 8px;
+  background: #fdf6e3;
+  box-shadow: 0 6px 8px -6px rgba(0,0,0,0.18);
+}
+.lp-guro-face {
+  flex: 0 0 auto; width: 54px; height: 54px; object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+  animation: lpPeek 0.5s cubic-bezier(0.3, 1.5, 0.6, 1) both;
+}
+.lp-guro-face.emoji { font-size: 40px; line-height: 54px; text-align: center; }
+@keyframes lpPeek { from { transform: translateY(16px) scale(0.6); opacity: 0; } }
+.lp-guro-box {
+  position: relative; flex: 1 1 auto; min-width: 0;
+  display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; row-gap: 4px;
+  padding: 10px 14px 7px; border-radius: 16px;
+  background: #fffbea; border: 3px solid var(--gold-dark, #8b6a2b);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  transition: border-color 0.2s;
+}
+.lp-guro-box::before {
+  content: ""; position: absolute; left: -13px; top: 50%; transform: translateY(-50%);
+  border: 10px solid transparent; border-right-color: var(--gold-dark, #8b6a2b); border-left: 0;
+}
+.lp-guro-tag {
+  position: absolute; top: -13px; left: 14px; padding: 1px 10px; border-radius: 50px;
+  background: var(--gold-dark, #8b6a2b); color: #fff;
+  font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-size: 12px; white-space: nowrap;
+}
+.lp-guro-text { flex: 1 1 320px; font-size: 18px; line-height: 1.4; color: var(--ink, #2d1f05); }
+.lp-guro-acts { margin: 0; flex: 0 0 auto; }
+.lp-guro-acts .kid-act { font-size: 11px; padding: 2px 9px 2px 4px; }
+.lp-guro-acts .kid-act i { font-size: 18px; }
+.lp-guro-hint:empty { display: none; }
+.lp-guro-hint {
+  flex: 1 1 100%; margin-top: 2px; padding: 4px 10px; border-radius: 10px;
+  background: #fff3c4; border: 2px dashed #e0a800; font-size: 17px; line-height: 1.35;
+}
+
+/* Lumalaki-lumiliit (sa halip na yumuyugyog) */
+.lp-guro.lp-pulse .lp-guro-box { animation: lpGrow 0.8s ease; }
+.lp-guro.lp-bad .lp-guro-box { border-color: #d9534f; }
+@keyframes lpGrow {
+  0%, 100% { transform: scale(1); }
+  35% { transform: scale(1.06); }
+  70% { transform: scale(0.97); }
+}
+/* Pinapalitan ang lahat ng "yugyog" kapag mali ng lumalaki-lumiliit */
+@keyframes shake { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.08); } 75% { transform: scale(0.96); } }
+@keyframes kidShake { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.08); } 75% { transform: scale(0.96); } }
+@keyframes grOops { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.06); } 75% { transform: scale(0.97); } }
+
+/* ---------- Mas malalaking titik ---------- */
+body.lp-on .stage-body { font-size: 22px; line-height: 1.5; }
+body.lp-on .stage-title { font-size: 28px; }
+body.lp-on .stage-kicker { font-size: 15px; }
+body.lp-on .stage-body :is(.sub-text, .note, .why-card, .bubble, .def-card, .flip-back, .placed, .counter) { font-size: 21px; line-height: 1.5; }
+body.lp-on .stage-body :is(.task-steps li, .feedback, .chip, .ev-line, .notice-line, .bin h4, .remember-card) { font-size: 22px; line-height: 1.5; }
+body.lp-on .stage-body :is(.opt, .tile, .quiz-q, .vocab-sentence, .fb-line) { font-size: 23px; line-height: 1.45; }
+body.lp-on .stage-body :is(.sm-sentence, .sm-chunk, .sp-line, .sort-item) { font-size: 25px; }
+body.lp-on .stage-body .q-text { font-size: 27px; line-height: 1.4; }
+body.lp-on .stage-body .story p { font-size: 25px; }
+body.lp-on .stage-body .btn { font-size: 21px; }
+body.lp-on .stage-body .why-tag { font-size: 15px; }
+
+/* ---------- Flip cards: lumalaki ayon sa haba ng teksto (hindi na lumalampas) ----------
+   Magkapatong sa iisang grid cell ang harap at likod, kaya ang taas ng kard ay
+   kasintaas ng mas mahabang mukha. */
+body.lp-on .flip-row { max-width: 920px; align-items: stretch;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 280px)); justify-content: center; }
+body.lp-on .flip-back { display: block; align-content: center; }   /* tuloy-tuloy ang pangungusap */
+body.lp-on .flip { height: auto; min-height: 190px; }
+body.lp-on .flip-in { display: grid; height: 100%; }
+body.lp-on .flip-face { position: relative; inset: auto; grid-area: 1 / 1; padding: 14px 12px; overflow-wrap: anywhere; }
+
+/* ---------- Talakayan ---------- */
+.lp-steps { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.lp-step {
+  padding: 16px 20px; border-radius: 18px; background: #fff;
+  border: 3px solid var(--gold-mid, #d4a72c); box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  animation: lpStepIn 0.4s ease both;
+}
+@keyframes lpStepIn { from { opacity: 0; transform: translateY(14px); } }
+.lp-step-h {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
+  font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-size: 22px; color: var(--gold-deep, #5c430f);
+}
+.lp-step-n {
+  flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--gold-dark, #8b6a2b); color: #fff; font-size: 18px;
+}
+.lp-step-p { font-size: 22px; line-height: 1.55; }
+.lp-step-list { margin: 4px 0 0; padding-left: 30px; font-size: 22px; line-height: 1.55; }
+.lp-step-list li { margin: 4px 0; }
+.lp-ex { display: flex; flex-direction: column; gap: 10px; }
+.lp-ex-row { padding: 10px 14px; border-radius: 14px; background: #f3f8ee; border: 2px solid #9cc58a; }
+.lp-ex-s { font-size: 23px; line-height: 1.45; }
+.lp-ex-n { margin-top: 4px; font-size: 19px; color: #3d5a2a; }
+.lp-step mark, .lp-ba-card mark, .lp-tandaan mark {
+  background: #ffe27a; color: inherit; padding: 0 4px; border-radius: 6px; font-weight: 700;
+}
+.lp-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.lp-col { padding: 12px 14px; border-radius: 14px; background: #eef5ff; border: 2px solid #6c9bd2; }
+.lp-col:nth-child(2) { background: #fff0f3; border-color: #e08aa0; }
+.lp-col:nth-child(3) { background: #f3f8ee; border-color: #9cc58a; }
+.lp-col-t { font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-size: 20px; margin-bottom: 6px; }
+.lp-col-i { font-size: 21px; line-height: 1.45; padding: 4px 0; border-top: 1px dashed rgba(0,0,0,0.12); }
+.lp-col-i:first-of-type { border-top: 0; }
+.lp-step .opts { margin-top: 10px; }
+.lp-tandaan {
+  max-width: 900px; margin: 16px auto 4px; padding: 14px 20px; border-radius: 18px;
+  background: #e9f7e4; border: 3px solid #3a8a3a; font-size: 22px; line-height: 1.55;
+  animation: lpStepIn 0.4s ease both;
+}
+.lp-tandaan-h { font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-size: 20px; color: #2f6b2f; margin-bottom: 4px; }
+
+/* ---------- Balik-Aral ---------- */
+.lp-ba-grid { max-width: 940px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.lp-ba-card {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+  min-height: 170px; padding: 16px; border-radius: 20px; cursor: pointer;
+  background: linear-gradient(180deg, #fffaf0, #fbefc9); border: 3px solid var(--gold-dark, #8b6a2b);
+  box-shadow: 0 5px 14px rgba(0,0,0,0.15); font: inherit; color: var(--ink, #2d1f05);
+  animation: lpStepIn 0.4s ease both;
+}
+.lp-ba-icon { font-size: 44px; line-height: 1; }
+.lp-ba-t { font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-size: 22px; color: var(--gold-deep, #5c430f); }
+.lp-ba-d { display: none; font-size: 21px; line-height: 1.45; }
+.lp-ba-ex { display: block; margin-top: 6px; font-size: 19px; color: #3d5a2a; }
+.lp-ba-tap { font-size: 16px; color: #8b6a2b; }
+.lp-ba-card.open { background: #fff; cursor: default; animation: lpGrow 0.6s ease; }
+.lp-ba-card.open .lp-ba-d { display: block; }
+.lp-ba-card.open .lp-ba-tap { display: none; }
+.lp-ba-practice { max-width: 900px; margin: 14px auto 0; }
+.lp-ba-ready {
+  max-width: 760px; margin: 16px auto 4px; padding: 14px 18px; border-radius: 18px; text-align: center;
+  background: #e9f7e4; border: 3px solid #3a8a3a; font-size: 22px;
+}
+
+/* ---------- Telepono / maliit na screen ---------- */
+@media (max-width: 720px) {
+  /* Maliit ang screen: hindi na nakadikit para hindi matakpan ang gawain */
+  .lp-guro { position: static; gap: 6px; margin-top: -12px; padding-top: 18px; box-shadow: none; }
+  .lp-guro-acts { display: none; }
+  .lp-guro-face { width: 42px; height: 42px; }
+  .lp-guro-box { padding: 10px 10px 6px; }
+  .lp-guro-text { font-size: 16px; }
+  .lp-guro-hint { font-size: 15px; }
+  body.lp-on .stage-body { font-size: 18px; }
+  body.lp-on .stage-body :is(.sub-text, .note, .why-card, .bubble, .def-card, .flip-back, .placed, .counter,
+    .task-steps li, .feedback, .chip, .ev-line, .notice-line, .bin h4, .remember-card) { font-size: 18px; }
+  body.lp-on .stage-body :is(.opt, .tile, .quiz-q, .vocab-sentence, .fb-line, .sm-sentence, .sm-chunk, .sp-line, .sort-item) { font-size: 19px; }
+  body.lp-on .stage-body .q-text { font-size: 21px; }
+  body.lp-on .stage-body .story p { font-size: 20px; }
+  body.lp-on .stage-title { font-size: 21px; }
+  .lp-step-h { font-size: 18px; }
+  .lp-step-p, .lp-step-list, .lp-ex-s, .lp-tandaan, .lp-col-i, .lp-ba-d { font-size: 18px; }
+  .lp-ba-card { min-height: 130px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-guro.lp-pulse .lp-guro-box, .lp-ba-card.open, .lp-guro-face { animation: none; }
+}
+
+/* Pag-print (worksheet) — huwag isama ang guro */
+/* Tapos na ang Leksyon — iskor sa pagsusulit */
+.lp-end-score {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  margin: 14px auto 6px; padding: 10px 18px; border-radius: 14px;
+  background: #fff7dc; border: 2px solid #e2b04a; font-size: 17px;
+}
+.lp-end-score b { font-size: 34px; line-height: 1.15; }
+.lp-end-stars { font-size: 26px; letter-spacing: 2px; }
+
+@media print { .lp-guro { display: none !important; } }

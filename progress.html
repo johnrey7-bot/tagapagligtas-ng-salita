@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pag-usad ng Klase</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/progress.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e3a24">
+<link rel="apple-touch-icon" href="Assets/icons/app/icon-192.png">
+</head>
+<body>
+
+<header class="pg-head">
+  <button class="pg-back" onclick="goBack()">⬅ Bumalik</button>
+  <h1>📊 Pag-usad ng Klase</h1>
+  <p class="pg-sub">Filipino 3 · Unang Markahan — makikita rito kung aling aralin ang natapos na at ang iskor sa pagsusulit.</p>
+</header>
+
+<main class="pg-main">
+  <section class="pg-summary" id="summary"></section>
+  <div class="pg-actions" id="actions"></div>
+  <section class="pg-weeks" id="weeks"></section>
+  <p class="pg-note">Naitatala ang pag-usad sa device na ito. Nakabatay ang iskor at bituin sa huling pagsusulit ng bawat araw.</p>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/common.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>

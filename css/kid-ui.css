@@ -1,0 +1,205 @@
+/* =====================================================================
+   KID UI (Baitang 3) — kid-ui.js
+   Linggo 1–8. Madaling basahing font, mas malalaking teksto at
+   button, pahiwatig na 👆, larawan sa panuto, bituin bawat himpilan,
+   mas mabait na feedback kapag mali, at daan na may avatar.
+   ===================================================================== */
+
+/* ---------- 1) Madaling basahing font (Andika) para sa teksto ---------- */
+.stage-body, .dock-bubble, .pop-card .pop-text, .toast {
+  font-family: 'Andika', 'Nunito', system-ui, sans-serif;
+  letter-spacing: 0.2px;
+}
+.stage-body b, .stage-body strong, .dock-bubble b { font-weight: 700; }
+/* Pati ang mga pagpipilian, tile, pangungusap, atbp. na may sariling font */
+.stage-body * { font-family: inherit; }
+/* Mga pamagat, label at button — Luckiest Guy pa rin */
+.stage-body :is(.task-head, .counter, .why-tag, .story-title, .quiz-sheet-head, .result,
+  .btn, .group-badge, .guide-name, .opt .letter, h1, h2, h3, h4, .ws-title, .lfs-btn),
+.dock-bubble .guide-name {
+  font-family: 'Luckiest Guy', cursive; letter-spacing: 1px;
+}
+.story p { font-family: 'Andika', system-ui, sans-serif; }
+
+/* ---------- 2) Mas malalaking teksto at button ---------- */
+.stage-body { font-size: 19px; line-height: 1.5; }
+.dock-bubble { font-size: 18px; line-height: 1.5; }
+.dock-bubble .guide-name { font-size: 13px; }
+.q-text { font-size: 24px; }
+.sub-text { font-size: 18px; }
+.counter { font-size: 16px; }
+.note, .why-card { font-size: 18px; line-height: 1.5; }
+.feedback { font-size: 20px; }
+.task-steps li { font-size: 19px; line-height: 1.5; }
+.opt { font-size: 20px; min-height: 58px; }
+.chip { font-size: 19px; min-height: 52px; padding: 10px 18px; }
+.tile { font-size: 20px; min-height: 52px; padding: 10px 16px; }
+.btn { font-size: 19px; min-height: 52px; padding: 12px 26px; }
+.bin h4 { font-size: 20px; }
+.bin .placed { font-size: 17px; }
+.sort-item { font-size: 22px; }
+.flip-back { font-size: 17px; }
+.quiz-q { font-size: 20px; }
+.story p { font-size: 22px; line-height: 1.75; }
+
+@media (max-width: 720px) {
+  .stage-body { font-size: 17px; }
+  .dock-bubble { font-size: 15.5px; }
+  .q-text { font-size: 20px; }
+  .opt, .chip, .tile { font-size: 17px; min-height: 50px; }
+  .btn { font-size: 16px; min-height: 48px; padding: 10px 18px; }
+  .story p { font-size: 19px; }
+}
+
+/* ---------- Pagtatambal: magkakasinlaki ang lahat ng kahon sa dalawang hanay ----------
+   Iisang grid ang dalawang hanay (display: contents), kaya pantay ang mga row
+   at kasintaas ng pinakamataas na kahon ang lahat. */
+.pair-grid { grid-auto-flow: row dense; grid-auto-rows: 1fr; row-gap: 10px; align-items: stretch; }
+.pair-col { display: contents; }
+.pair-grid > .pair-col:first-child > * { grid-column: 1; }
+.pair-grid > .pair-col:last-child > * { grid-column: 2; }
+.pair-col .opt { height: 100%; margin: 0; }
+
+/* ---------- 3) Pahiwatig na 👆 (wiggle + kamay) ---------- */
+.kid-wiggle { animation: kidWiggle 1.6s ease-in-out infinite !important; }
+@keyframes kidWiggle {
+  0%, 60%, 100% { transform: none; }
+  66% { transform: rotate(-3deg) scale(1.04); }
+  74% { transform: rotate(3deg) scale(1.04); }
+  82% { transform: rotate(-2deg) scale(1.02); }
+  90% { transform: rotate(1deg); }
+}
+.kid-hand {
+  position: fixed; z-index: 260; pointer-events: none; font-size: 44px; line-height: 1;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.45));
+  animation: kidTap 1.1s ease-in-out infinite; transition: opacity 0.25s;
+}
+@keyframes kidTap {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-6px, -10px) scale(1.08); }
+}
+
+/* ---------- 4) Larawan sa panuto ---------- */
+.kid-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.kid-acts:empty { display: none; }
+.kid-act {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 6px;
+  border-radius: 50px; background: var(--gold-light, #f7e08a); border: 2px solid var(--gold-dark, #8b6a2b);
+  font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-size: 14px; color: var(--gold-deep, #5c430f);
+  animation: kidActIn 0.35s ease both;
+}
+.kid-act i { font-style: normal; font-size: 26px; line-height: 1; }
+@keyframes kidActIn { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.kid-ico { display: inline-block; margin-right: 6px; font-size: 1.15em; }
+
+/* ---------- 5) Bituin bawat himpilan ---------- */
+.kid-star-fly {
+  position: fixed; z-index: 700; left: 50%; top: 45%; font-size: 110px; line-height: 1;
+  pointer-events: none; transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 18px rgba(255, 215, 90, 0.9));
+}
+.kid-star-msg {
+  position: fixed; z-index: 700; left: 50%; top: calc(45% + 80px); transform: translateX(-50%);
+  font-family: 'Luckiest Guy', cursive; letter-spacing: 2px; font-size: 30px; color: #fff; white-space: nowrap;
+  text-shadow: 0 3px 0 var(--gold-deep, #5c430f), 0 6px 14px rgba(0,0,0,0.6); pointer-events: none;
+  animation: kidMsg 1.5s ease forwards;
+}
+@keyframes kidMsg { 0% { opacity: 0; transform: translate(-50%, 10px); } 15%, 70% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
+
+.kid-star-count {
+  flex: 0 0 auto; margin-left: 12px; padding: 5px 12px; border-radius: 50px;
+  background: rgba(40, 30, 10, 0.75); border: 2px solid var(--gold-light, #f7e08a);
+  color: var(--gold-light, #f7e08a); font-size: 17px; white-space: nowrap;
+}
+.kid-star-count.bump { animation: kidBump 0.6s ease; }
+@keyframes kidBump { 40% { transform: scale(1.35); } }
+body.lfs-on .lfs-bar .kid-star-count { position: absolute; left: 16px; top: calc(env(safe-area-inset-top, 0px) + 14px); margin: 0; }
+
+/* ---------- 6) Daan na may avatar ---------- */
+.trail { position: relative; padding-top: 40px !important; }
+.trail-link { width: 30px; height: 6px; background: repeating-linear-gradient(90deg, rgba(247,224,138,0.55) 0 6px, transparent 6px 11px); }
+.trail-link.done { background: var(--gold-light, #f7e08a); }
+.trail-pip.done::after {
+  content: "⭐"; position: absolute; top: -9px; right: -9px; font-size: 17px; line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6));
+}
+.kid-walker {
+  position: absolute; top: 0; width: 40px; height: 40px; margin-left: -20px; z-index: 3; pointer-events: none;
+  display: grid; place-items: end center; font-size: 30px; line-height: 1;
+  transition: left 0.9s cubic-bezier(0.45, 0, 0.3, 1);
+}
+.kid-walker img { width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.5)); }
+.kid-walker.walking > * { animation: kidWalk 0.3s ease-in-out infinite alternate; }
+.kid-walker:not(.walking) > * { animation: kidIdle 2.2s ease-in-out infinite; }
+@keyframes kidWalk { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-6px) rotate(6deg); } }
+@keyframes kidIdle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+@media (max-width: 720px) {
+  .trail { padding-top: 32px !important; }
+  .trail-link { width: 16px; }
+  .kid-walker, .kid-walker img { width: 32px; height: 32px; }
+  .kid-walker { margin-left: -16px; font-size: 24px; }
+  .kid-star-count { font-size: 14px; padding: 4px 9px; margin-left: 8px; }
+  .kid-star-fly { font-size: 80px; }
+  .kid-star-msg { font-size: 22px; }
+}
+
+/* ---------- 7) Mas mabait na feedback kapag mali ---------- */
+.kid-shake { animation: kidShake 0.45s ease !important; }
+@keyframes kidShake {
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-7px); } 40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); } 80% { transform: translateX(3px); }
+}
+.dock-owl.kid-worry { animation: kidWorry 0.8s ease 1 !important; }
+@keyframes kidWorry {
+  0%, 100% { transform: none; }
+  25% { transform: rotate(-6deg) translateY(2px); }
+  50% { transform: rotate(5deg); }
+  75% { transform: rotate(-3deg); }
+}
+.kid-glow {
+  animation: kidGlow 1.1s ease-in-out infinite !important;
+  border-color: #f0b400 !important; background: #fff6c8 !important;
+}
+@keyframes kidGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(240, 180, 0, 0.65); }
+  50% { box-shadow: 0 0 0 10px rgba(240, 180, 0, 0); }
+}
+
+/* ---------- 8) Gantimpala sa katapusan ng araw ---------- */
+.kid-reward {
+  position: fixed; inset: 0; z-index: 320; display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: radial-gradient(ellipse at center, rgba(40, 26, 4, 0.55), rgba(0, 0, 0, 0.8));
+  animation: kidFade 0.3s ease;
+}
+@keyframes kidFade { from { opacity: 0; } }
+.kid-reward-card {
+  position: relative; width: min(94vw, 560px); text-align: center; padding: 26px 22px 22px;
+  background: var(--parchment, #fdf6e3); border: 5px solid var(--gold-dark, #8b6a2b); border-radius: 28px;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.5); animation: kidPop 0.5s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+@keyframes kidPop { from { transform: scale(0.6); opacity: 0; } }
+.kid-reward-avatar { width: 96px; height: 96px; margin: -74px auto 6px; border-radius: 50%; background: #fff;
+  border: 4px solid var(--gold-mid, #d4a72c); display: grid; place-items: center; font-size: 56px; overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.35); }
+.kid-reward-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.kid-reward-title { font-family: 'Luckiest Guy', cursive; letter-spacing: 2px; font-size: 32px; color: var(--gold-deep, #5c430f); }
+.kid-reward-name { font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-size: 18px; color: var(--ink-light, #5a4020); margin-bottom: 8px; }
+.kid-reward-stars { display: flex; justify-content: center; gap: 6px; margin: 8px 0 4px; font-size: 46px; line-height: 1; }
+.kid-reward-stars span { opacity: 0.25; filter: grayscale(1); transform: scale(0.6); transition: all 0.35s cubic-bezier(0.3, 1.6, 0.6, 1); }
+.kid-reward-stars span.on { opacity: 1; filter: none; transform: scale(1); }
+.kid-reward-count { font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; font-size: 20px; color: var(--green, #3a8a3a); margin-bottom: 10px; }
+.kid-reward-sticker { font-size: 64px; line-height: 1; margin: 4px 0; animation: kidSpin 1.2s ease 0.9s both; }
+@keyframes kidSpin { from { transform: scale(0) rotate(-200deg); } to { transform: none; } }
+.kid-reward-text { font-family: 'Andika', system-ui, sans-serif; font-size: 18px; line-height: 1.5; color: var(--ink, #2d1f05);
+  white-space: pre-line; margin: 6px 0 16px; }
+@media (max-width: 720px) {
+  .kid-reward-title { font-size: 25px; }
+  .kid-reward-stars { font-size: 36px; }
+  .kid-reward-text { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kid-wiggle, .kid-hand, .kid-glow, .kid-walker > * { animation: none !important; }
+}
